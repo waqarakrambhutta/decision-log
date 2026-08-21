@@ -1,0 +1,28 @@
+---
+interface Props {
+  status: "active" | "superseded";
+  class?: string;
+}
+
+const { status, class: className = "" } = Astro.props;
+const isActive = status === "active";
+const label = isActive ? "ACTIVE" : "SUPERSEDED";
+
+const wrap = isActive
+  ? "border-green-100 bg-green-50 text-green-600"
+  : "border-ink-200 bg-ink-100 text-ink-500";
+const dot = isActive ? "bg-green-600" : "bg-ink-500";
+---
+
+<span
+  class:list={[
+    "inline-flex shrink-0 items-center gap-[5px] rounded-full border py-1 pr-[9px] pl-2 lg:gap-1.5 lg:py-[5px] lg:pr-[11px] lg:pl-[9px]",
+    wrap,
+    className,
+  ]}
+>
+  <span class:list={["block h-[5px] w-[5px] rounded-full lg:h-1.5 lg:w-1.5", dot]}></span>
+  <span class="font-display text-[9px] font-bold tracking-[0.07em] lg:text-[10px]">
+    {label}
+  </span>
+</span>

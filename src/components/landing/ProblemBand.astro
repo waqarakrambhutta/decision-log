@@ -1,0 +1,41 @@
+---
+import Badge from "./Badge.astro";
+
+const rows = [
+  { n: "01", color: "text-green-100", text: "A decision gets made in a meeting." },
+  { n: "02", color: "text-green-200", text: "It lands in a thread and scrolls away." },
+];
+---
+
+<section
+  class="flex flex-col gap-[22px] border-y border-ink-100 bg-ink-50 px-5 py-10 md:px-10 lg:flex-row lg:items-start lg:gap-20 lg:px-[98px] lg:py-[76px]"
+>
+  <Badge label="THE PROBLEM" class="self-start lg:mt-1.5" />
+
+  <div class="flex grow flex-col">
+    {
+      rows.map((row, i) => (
+        <div
+          class:list={[
+            "flex items-baseline gap-4 border-b border-ink-200 py-4 first:pt-0 lg:gap-7 lg:py-5",
+          ]}
+        >
+          <span class:list={["font-display w-[18px] shrink-0 text-[11px] font-bold lg:w-6 lg:text-[13px]", row.color]}>
+            {row.n}
+          </span>
+          <p class="m-0 text-[19px] leading-[1.4] tracking-[-0.025em] text-ink-950 lg:text-[26px]">
+            {row.text}
+          </p>
+        </div>
+      ))
+    }
+    <div class="flex items-baseline gap-4 pt-4 lg:gap-7 lg:pt-5">
+      <span class="font-display w-[18px] shrink-0 text-[11px] font-bold text-green-400 lg:w-6 lg:text-[13px]">
+        03
+      </span>
+      <p class="m-0 text-[19px] leading-[1.4] tracking-[-0.025em] text-ink-950 lg:text-[26px]">
+        A quarter later someone reopens it — and nobody can say <span class="font-bold">why</span>.
+      </p>
+    </div>
+  </div>
+</section>

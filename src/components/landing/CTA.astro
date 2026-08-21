@@ -1,0 +1,17 @@
+---
+import Button from "./Button.astro";
+---
+
+<section class="flex flex-col gap-4 bg-green-900 px-5 py-10 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-[98px] lg:py-[68px]">
+  <div class="flex flex-col gap-2.5">
+    <h2 class="m-0 text-[25px] leading-[1.2] font-normal tracking-[-0.03em] text-white lg:text-[34px]">
+      See it working. <span class="font-bold">No signup, no setup.</span>
+    </h2>
+    <p class="m-0 hidden text-base text-green-100 lg:block">
+      Add a decision, mark it superseded, refresh and start again.
+    </p>
+  </div>
+  <Button href="/demo" variant="bright" size="lg" class="justify-center px-8 lg:shrink-0">
+    Try Demo
+  </Button>
+</section>

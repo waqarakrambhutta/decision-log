@@ -1,0 +1,54 @@
+---
+import Badge from "./Badge.astro";
+
+const steps = [
+  {
+    n: "01",
+    title: "Log the decision",
+    desc: "Type what was decided and why it was decided. Under a minute, while it's still fresh.",
+  },
+  {
+    n: "02",
+    title: "Leave it active",
+    desc: "It stands until something replaces it. Then mark it superseded — it stays readable either way.",
+  },
+  {
+    n: "03",
+    title: "Answer the question",
+    desc: 'When someone asks "why did we do it this way?", the answer is already written down.',
+  },
+];
+---
+
+<section id="how-it-works" class="px-5 py-11 md:px-10 lg:px-[98px] lg:py-24">
+  <div class="mb-7 flex flex-col gap-4 lg:mb-[58px] lg:flex-row lg:items-start lg:gap-14">
+    <div class="hidden lg:contents">
+      <Badge label="HOW IT WORKS" class="lg:mt-3" />
+    </div>
+    <h2 class="m-0 text-[30px] leading-[1.15] font-normal tracking-[-0.03em] text-ink-950 lg:text-[44px]">
+      Three steps,<br /><span class="font-bold">no setup.</span>
+    </h2>
+  </div>
+
+  <div class="flex flex-col lg:grid lg:grid-cols-3">
+    {
+      steps.map((step, i) => (
+        <div
+          class:list={[
+            "flex flex-col gap-2 border-ink-200 py-[22px] first:pt-0 last:border-b-0 lg:gap-4 lg:border-b-0 lg:py-0",
+            i < steps.length - 1 && "border-b lg:border-r lg:border-b-0",
+            i === 0 ? "lg:pr-10" : i === steps.length - 1 ? "lg:pl-10" : "lg:px-10",
+          ]}
+        >
+          <span class="font-display text-[11px] font-bold tracking-[0.08em] text-green-500 lg:text-[13px]">
+            {step.n}
+          </span>
+          <h3 class="m-0 text-[19px] font-bold tracking-[-0.026em] text-ink-950 lg:text-[23px]">
+            {step.title}
+          </h3>
+          <p class="m-0 text-[14.5px] leading-[1.65] text-ink-500 lg:text-[15.5px]">{step.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

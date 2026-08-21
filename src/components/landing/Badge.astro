@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  tone?: "light" | "dark";
+  class?: string;
+}
+
+const { label, tone = "light", class: className = "" } = Astro.props;
+
+const wrap =
+  tone === "dark"
+    ? "border-green-700 bg-green-300/[0.09]"
+    : "border-green-100 bg-green-50";
+
+const text = tone === "dark" ? "text-green-300" : "text-green-600";
+const stroke = tone === "dark" ? "#41e793" : "#0dac5e";
+---
+
+<span
+  class:list={[
+    "inline-flex shrink-0 items-center gap-[7px] rounded-full border py-1.5 pr-3.5 pl-3",
+    wrap,
+    className,
+  ]}
+>
+  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M6 1v10M1.7 3.5l8.6 5M10.3 3.5l-8.6 5"
+      stroke={stroke}
+      stroke-width="1.6"
+      stroke-linecap="round"></path>
+  </svg>
+  <span class:list={["font-display text-[11px] font-bold tracking-[0.09em]", text]}>
+    {label}
+  </span>
+</span>

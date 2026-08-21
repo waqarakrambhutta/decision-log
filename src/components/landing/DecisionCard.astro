@@ -1,0 +1,74 @@
+---
+import StatusPill from "./StatusPill.astro";
+
+interface Props {
+  title: string;
+  rationale: string;
+  date: string;
+  hint?: string;
+  status: "active" | "superseded";
+  /** hero = compact illustrative card (nav mock). feature = larger card with a hint line (before/after band). */
+  variant?: "hero" | "feature";
+  muted?: boolean;
+  shadow?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  rationale,
+  date,
+  hint,
+  status,
+  variant = "hero",
+  muted = false,
+  shadow = true,
+  class: className = "",
+} = Astro.props;
+
+const isHero = variant === "hero";
+
+const wrapClasses = isHero
+  ? "gap-[9px] rounded-xl border border-ink-200 p-4 lg:gap-2.5 lg:px-5 lg:py-[18px]"
+  : "gap-2.5 rounded-[14px] border border-green-800 p-[18px] lg:gap-3 lg:p-6";
+
+const titleClasses = isHero
+  ? "text-[15px] tracking-[-0.022em] lg:text-base lg:tracking-[-0.02em]"
+  : "text-[15.5px] tracking-[-0.022em] lg:text-[17px]";
+
+const bodyClasses = isHero
+  ? "text-[13.5px] leading-[1.55] lg:text-sm lg:leading-[1.6]"
+  : "text-[13.5px] leading-[1.6] lg:text-[14.5px]";
+
+const dateClasses = isHero ? "text-[11.5px] lg:text-xs" : "text-xs lg:text-[12.5px]";
+
+const titleColor = muted ? "text-ink-600" : "text-ink-950";
+const bodyColor = muted ? "text-ink-500" : "text-ink-600";
+---
+
+<div
+  class:list={[
+    "flex flex-col bg-white",
+    wrapClasses,
+    shadow && (isHero ? "shadow-hero-sm lg:shadow-hero" : ""),
+    muted && "opacity-[0.72]",
+    className,
+  ]}
+>
+  <div class="flex items-start justify-between gap-2.5 lg:gap-4">
+    <span class:list={["font-bold", titleClasses, titleColor]}>{title}</span>
+    <StatusPill status={status} class="shrink-0" />
+  </div>
+  <p class:list={["m-0", bodyClasses, bodyColor]}>{rationale}</p>
+  {
+    hint ? (
+      <div class="mt-1 flex items-center gap-2.5 border-t border-ink-100 pt-3">
+        <span class:list={["font-medium text-ink-400 tabular-nums", dateClasses]}>{date}</span>
+        <span class="block h-[3px] w-[3px] rounded-full bg-ink-300" />
+        <span class:list={["font-medium text-ink-400", dateClasses]}>{hint}</span>
+      </div>
+    ) : (
+      <span class:list={["font-medium text-ink-400 tabular-nums", dateClasses]}>{date}</span>
+    )
+  }
+</div>

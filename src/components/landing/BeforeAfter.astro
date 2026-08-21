@@ -1,0 +1,59 @@
+---
+import Badge from "./Badge.astro";
+import DecisionCard from "./DecisionCard.astro";
+import ChatMessage from "./ChatMessage.astro";
+
+const messages = [
+  { name: "priya", text: "ok so are we doing SSO for the beta or not", muted: false },
+  { name: "sam", text: "i thought we said no?", muted: false },
+  { name: "priya", text: "was that the call on the 14th or the one before", muted: false, desktopOnly: true },
+  { name: "devon", text: "scrolling back now…", muted: true },
+];
+---
+
+<section class="flex flex-col gap-7 bg-ink-950 px-5 py-12 md:px-10 lg:flex-row lg:items-start lg:gap-[90px] lg:px-[98px] lg:py-[104px]">
+  <div class="flex flex-col items-start gap-4 lg:w-[470px] lg:shrink-0 lg:gap-[26px]">
+    <Badge label="BEFORE / AFTER" tone="dark" />
+    <h2 class="m-0 text-[30px] leading-[1.14] font-normal tracking-[-0.032em] text-white lg:text-[44px]">
+      Decisions don't live in<br /><span class="font-bold text-green-300">Slack threads.</span>
+    </h2>
+    <p class="m-0 text-[15.5px] leading-[1.65] text-ink-400 lg:max-w-[400px] lg:text-lg">
+      <span class="lg:hidden">One of these you can search in a year. The other you can't.</span>
+      <span class="hidden lg:inline">
+        The same decision, on the left as it usually survives, and on the right as a record. One of
+        these you can search in a year. The other you can't.
+      </span>
+    </p>
+  </div>
+
+  <div class="flex grow flex-col gap-6 lg:grid lg:grid-cols-2 lg:gap-6">
+    <div class="flex flex-col gap-3.5 rounded-[14px] border border-ink-800 bg-ink-900 p-[18px] lg:gap-[14px] lg:p-6">
+      <span class="font-display text-[10px] font-bold tracking-[0.09em] text-ink-500 lg:text-[11px]">
+        #product · 47 replies
+      </span>
+      <div class="flex flex-col gap-3.5">
+        {
+          messages.map((m) =>
+            m.desktopOnly ? (
+              <div class="hidden lg:contents">
+                <ChatMessage name={m.name} text={m.text} muted={m.muted} />
+              </div>
+            ) : (
+              <ChatMessage name={m.name} text={m.text} muted={m.muted} />
+            )
+          )
+        }
+      </div>
+    </div>
+
+    <DecisionCard
+      variant="feature"
+      status="active"
+      title="Ship the beta without SSO"
+      rationale="Two design partners asked for it, but neither will block their pilot on it. Revisit once a third does."
+      date="14 Aug 2026"
+      hint="Q3 planning"
+      shadow={false}
+    />
+  </div>
+</section>

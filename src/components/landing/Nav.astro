@@ -1,0 +1,23 @@
+---
+import Logo from "./Logo.astro";
+import Button from "./Button.astro";
+---
+
+<header
+  class="flex h-16 items-center justify-between border-b border-ink-100 bg-white px-5 md:px-10 lg:h-[70px] lg:px-[98px]"
+>
+  <Logo variant="nav" />
+
+  <nav class="hidden items-center gap-8 md:flex">
+    <a href="#how-it-works" class="text-base font-medium text-ink-600 hover:text-ink-950">
+      How it works
+    </a>
+    <a href="#record" class="text-base font-medium text-ink-600 hover:text-ink-950">
+      What it holds
+    </a>
+  </nav>
+
+  <Button href="/demo" variant="primary" size="nav" class="px-5 lg:px-[22px]">
+    Try Demo
+  </Button>
+</header>

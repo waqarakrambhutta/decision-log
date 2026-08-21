@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string;
+  text: string;
+  muted?: boolean;
+}
+
+const { name, text, muted = false } = Astro.props;
+---
+
+<div class:list={["flex gap-2.5", muted && "opacity-55"]}>
+  <span class="block h-6 w-6 shrink-0 rounded-[7px] bg-ink-700 lg:h-[26px] lg:w-[26px] lg:rounded-lg"
+  ></span>
+  <p class:list={["m-0 text-[13px] leading-[1.55] lg:text-[13.5px]", muted ? "text-ink-500" : "text-ink-400"]}>
+    <span class:list={["font-semibold", muted ? "text-ink-500" : "text-ink-300"]}>{name}</span>{" "}
+    {text}
+  </p>
+</div>

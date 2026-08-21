@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens for the Decision Log marketing site + demo.
+ * Colors are lifted verbatim from the source Figma/artifact palette:
+ * a green ramp (#effef6 -> #02311c) and a neutral "ink" ramp
+ * (#f9fafb -> #040711). Keys are ordered by lightness, not evenly
+ * spaced — they mirror the exact stops the design uses.
+ */
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+
+  --color-green-50: #effef6;
+  --color-green-100: #b7fbd8;
+  --color-green-200: #7ff6ba;
+  --color-green-300: #41e793;
+  --color-green-400: #18cf74;
+  --color-green-450: #4ca267;
+  --color-green-500: #0dac5e;
+  --color-green-600: #0e874b;
+  --color-green-700: #116a3f;
+  --color-green-800: #0e4c2f;
+  --color-green-900: #02311c;
+
+  --color-ink-50: #f9fafb;
+  --color-ink-100: #f3f4f6;
+  --color-ink-200: #e6e7eb;
+  --color-ink-300: #d2d5db;
+  --color-ink-400: #9ba1ae;
+  --color-ink-500: #6b7281;
+  --color-ink-600: #4c5564;
+  --color-ink-700: #384152;
+  --color-ink-800: #262d3b;
+  --color-ink-900: #0b0f18;
+  --color-ink-950: #040711;
+
+  --shadow-hero-sm: 6px 6px 18px rgba(0, 0, 0, 0.05);
+  --shadow-hero: 8px 8px 24px rgba(0, 0, 0, 0.055), 31px 31px 44px rgba(0, 0, 0, 0.04);
+  --shadow-panel-sm: 8px 8px 24px rgba(0, 0, 0, 0.05), 31px 31px 44px rgba(0, 0, 0, 0.035);
+  --shadow-list: 8px 8px 24px rgba(0, 0, 0, 0.045), 31px 31px 44px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
