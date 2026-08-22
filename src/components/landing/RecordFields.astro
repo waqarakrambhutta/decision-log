@@ -11,7 +11,7 @@ const fields = [
   {
     line1: "Why it was",
     line2: "decided",
-    desc: "The reasoning and the constraints at the time — the part everyone forgets first.",
+    desc: "The reasoning and the constraints at the time, the part everyone forgets first.",
     circle: true,
   },
   {
@@ -23,23 +23,23 @@ const fields = [
   {
     line1: "Whether it's",
     line2: "still active",
-    desc: "Active or superseded. Old decisions stay on the record — they don't quietly vanish.",
+    desc: "Active or superseded. Old decisions stay on the record, they don't quietly vanish.",
     shield: true,
   },
 ];
 ---
 
 <section id="record" class="px-5 py-11 md:px-10 lg:px-[98px] lg:py-24">
-  <div
-    class="mb-8 flex flex-col items-start gap-4 lg:mb-[62px] lg:gap-[26px]"
-  >
+  <div class="mb-8 flex flex-col items-start gap-4 lg:mb-[62px] lg:gap-[26px]">
     <Badge label="THE RECORD" />
-    <h2 class="m-0 text-[30px] leading-[1.15] font-normal tracking-[-0.03em] text-ink-950 lg:text-[44px]">
-      Four fields,<br /><span class="font-bold">nothing else.</span>
+    <h2
+      class="m-0 text-[30px] leading-[1.15] font-normal tracking-[-0.03em] text-ink-950 lg:text-[44px]"
+    >
+      Four fields,<span class="font-bold">nothing else.</span>
     </h2>
-    <p class="m-0 hidden max-w-[320px] text-[17px] leading-[1.6] text-ink-500 lg:block">
-      A decision log fails when it turns into paperwork. This one asks for what you'd say out loud
-      anyway.
+    <p class="m-0 hidden text-[17px] leading-[1.6] text-ink-500 lg:block">
+      A decision log fails when it turns into paperwork. This one asks for what
+      you'd say out loud anyway.
     </p>
   </div>
 
@@ -55,25 +55,71 @@ const fields = [
               xmlns="http://www.w3.org/2000/svg"
             >
               {field.path && (
-                <path d={field.path} stroke="#0dac5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d={field.path}
+                  stroke="#0dac5e"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
               )}
               {field.circle && (
                 <>
-                  <circle cx="12" cy="12" r="8.5" stroke="#0dac5e" stroke-width="2" />
-                  <path d="M9.6 9.4a2.5 2.5 0 1 1 2.9 3.2v1.1" stroke="#0dac5e" stroke-width="2" stroke-linecap="round" />
-                  <path d="M12.4 16.6h.01" stroke="#0dac5e" stroke-width="2.2" stroke-linecap="round" />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="8.5"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M9.6 9.4a2.5 2.5 0 1 1 2.9 3.2v1.1"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M12.4 16.6h.01"
+                    stroke="#0dac5e"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
                 </>
               )}
               {field.calendar && (
                 <>
-                  <rect x="3.5" y="5" width="17" height="15" rx="3" stroke="#0dac5e" stroke-width="2" />
-                  <path d="M3.5 10h17M8 3v4M16 3v4" stroke="#0dac5e" stroke-width="2" stroke-linecap="round" />
+                  <rect
+                    x="3.5"
+                    y="5"
+                    width="17"
+                    height="15"
+                    rx="3"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M3.5 10h17M8 3v4M16 3v4"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
                 </>
               )}
               {field.shield && (
                 <>
-                  <path d="M12 3.5 20 8v5c0 4-3.4 6.8-8 7.5-4.6-.7-8-3.5-8-7.5V8l8-4.5Z" stroke="#0dac5e" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M9 12.2l2.1 2.1L15.2 10" stroke="#0dac5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M12 3.5 20 8v5c0 4-3.4 6.8-8 7.5-4.6-.7-8-3.5-8-7.5V8l8-4.5Z"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9 12.2l2.1 2.1L15.2 10"
+                    stroke="#0dac5e"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
                 </>
               )}
             </svg>
@@ -83,9 +129,13 @@ const fields = [
               {field.line1} {field.line2}
             </h3>
             <h3 class="m-0 hidden text-xl leading-[1.25] font-bold tracking-[-0.025em] text-ink-950 lg:block">
-              {field.line1}<br />{field.line2}
+              {field.line1}
+              <br />
+              {field.line2}
             </h3>
-            <p class="m-0 text-[14.5px] leading-[1.6] text-ink-500 lg:text-[15px]">{field.desc}</p>
+            <p class="m-0 text-[14.5px] leading-[1.6] text-ink-500 lg:text-[15px]">
+              {field.desc}
+            </p>
           </div>
         </div>
       ))
